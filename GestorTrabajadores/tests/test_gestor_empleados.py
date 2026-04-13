@@ -1,6 +1,7 @@
 import json
 import pytest
 
+import src.gestor_contratos as gestor_contratos
 import src.gestor_empleados as gestor_empleados
 
 
@@ -109,8 +110,32 @@ def test_buscar_empleado_id_existente_devuelve_empleado():
     assert encontrado["id"] == emp["id"]
     assert encontrado["nombre"] == emp["nombre"]
     assert encontrado["cargo"] == emp["cargo"]
+
 def test_buscar_empleado_id_inexistente_devuelve_none():
     """Buscar un ID que no existe devuelve None."""
     # Arrange / Act / Assert
     assert gestor_empleados.buscar_empleado(999) is None
-    
+
+# ─────────────────────────────────────────────
+# Tests: empleado tiene contrato
+# ─────────────────────────────────────────────
+
+def test_empleado_contrato_asociado():
+    """Un empleado con contrato asociado debe tenerlo reflejado en su lista de contratos."""
+    # Arrange
+    emp = gestor_empleados.agregar_empleado("Ana García", "Desarrolladora")
+    id_emp = emp["id"]
+
+    # Act
+    contrato = gestor_contratos.asociar_contrato(
+        id_empleado=id_emp,
+        fecha_inicio="2024-01-01",
+        fecha_fin="2024-12-31",
+        salario=3000.0
+    )
+
+    emp_actualizado = gestor_empleados.buscar_empleado(id_emp)
+
+    # Assert
+    assert len(emp_actualizado["contratos"]) == 1
+    assert emp_actualizado["contratos"][0]["id_contrato"] == contrato["id_contrato"]
