@@ -1,0 +1,23 @@
+{
+    "empleados": [
+        {
+            "id": 1,
+            "nombre": "rosa",
+            "cargo": "peluche",
+            "contratos": [
+                {
+                    "id_contrato": 1,
+                    "fecha_inicio": "2024-02-12",
+                    "fecha_fin": "2025-01-01",
+                    "salario": 2000.0
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "nombre": "Test",
+            "cargo": "Test",
+            "contratos": []
+        }
+    ]
+}
