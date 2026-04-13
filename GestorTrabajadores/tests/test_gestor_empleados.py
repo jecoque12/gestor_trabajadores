@@ -11,9 +11,10 @@ import src.gestor_empleados as gestor_empleados
 
 @pytest.fixture(autouse=True)
 def json_temporal(tmp_path, monkeypatch):
-    """Redirige RUTA_JSON a un archivo temporal vacío para cada test."""
-    ruta_temp = tmp_path / "empleados.json"
-    monkeypatch.setattr(gestor_empleados, "RUTA_JSON", str(ruta_temp))
+    """Redirige RUTA_JSON de ambos gestores a un archivo temporal vacío para cada test."""
+    ruta_temp = str(tmp_path / "empleados.json")
+    monkeypatch.setattr(gestor_empleados, "RUTA_JSON", ruta_temp)
+    monkeypatch.setattr(gestor_contratos, "RUTA_JSON", ruta_temp)
 
 
 # ─────────────────────────────────────────────

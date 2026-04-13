@@ -84,6 +84,36 @@ def agregar_empleado(nombre: str, cargo: str) -> dict:
     return dataclasses.asdict(nuevo_empleado)
 
 
+def actualizar_empleado(id_empleado: int, nombre: str, cargo: str) -> dict | None:
+    """Actualiza el nombre y cargo de un empleado existente.
+
+    Args:
+        id_empleado: ID del empleado a actualizar.
+        nombre: Nuevo nombre del empleado.
+        cargo: Nuevo cargo del empleado.
+
+    Returns:
+        Dict con los datos actualizados, o None si no existe.
+
+    Raises:
+        ValueError: Si el nombre o el cargo están vacíos.
+    """
+    if not nombre.strip():
+        raise ValueError("El nombre no puede estar vacío.")
+    if not cargo.strip():
+        raise ValueError("El cargo no puede estar vacío.")
+
+    datos = _cargar_datos()
+    emp = next((e for e in datos["empleados"] if e["id"] == id_empleado), None)
+    if not emp:
+        return None
+
+    emp["nombre"] = nombre.strip()
+    emp["cargo"] = cargo.strip()
+    _guardar_datos(datos)
+    return dict(emp)
+
+
 def eliminar_empleado(id_empleado):
     datos = _cargar_datos()
     empleados = datos["empleados"]
@@ -95,8 +125,20 @@ def eliminar_empleado(id_empleado):
     return False
 
 def obtener_empleados() -> list[dict]:
-    """Retorna la lista completa de emplea dos desde el JSON."""
+    """Retorna la lista completa de empleados desde el JSON."""
     return _cargar_datos()["empleados"]
+
+
+def obtener_empleados_sin_contrato() -> list[dict]:
+    """Retorna los empleados que no tienen ningún contrato asignado.
+
+    Returns:
+        Lista de dicts de empleados sin contratos.
+    """
+    return [
+        emp for emp in _cargar_datos()["empleados"]
+        if not emp.get("contratos")
+    ]
 
 
 def buscar_empleado(id_empleado):
